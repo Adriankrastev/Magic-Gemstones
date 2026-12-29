@@ -9,12 +9,16 @@ import net.minecraft.world.item.Item
 
 object ModItems {
     // 1. Register your first custom gemstone
-    val RUBY: Item = register("ruby", Item.Properties())
+    val RUBY: Item = register("ruby", ::RubyItem, Item.Properties().stacksTo(1))
 
-    private fun register(name: String, properties: Item.Properties): Item {
+    private fun register(
+        name: String,
+        factory: (Item.Properties) -> Item,
+        properties: Item.Properties
+    ): Item {
         val id = Identifier.fromNamespaceAndPath("magic-gemstones", name)
         val key = ResourceKey.create(Registries.ITEM, id)
-        val item = Item(properties.setId(key))
+        val item = factory(properties.setId(key))
         return Registry.register(BuiltInRegistries.ITEM, key, item)
     }
 
