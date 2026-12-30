@@ -29,6 +29,6 @@ object ModCreativeTabs {
     )
 
     fun initialize() {
-        // Forces the object to load and register the tab
+        
     }
 }
